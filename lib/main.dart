@@ -1,16 +1,21 @@
 /// STYLFLO Main Application
 /// Entry point for the Flutter app with theme and provider setup
 library;
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:stylflo/core/navigation/app_router.dart';
 import 'package:stylflo/core/theme/app_theme.dart';
 import 'package:stylflo/features/auth/presentation/providers/auth_provider.dart';
+import 'package:stylflo/firebase_options.dart';
 import 'package:stylflo/shared/services/api_service.dart';
 import 'package:stylflo/shared/services/auth_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   
   // Initialize services
   final apiService = ApiService();
