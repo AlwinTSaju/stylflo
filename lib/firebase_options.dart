@@ -25,10 +25,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - ''
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - ''
@@ -42,40 +39,54 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'YOUR_API_KEY',
-    appId: 'YOUR_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    authDomain: 'YOUR_AUTH_DOMAIN',
-    storageBucket: 'YOUR_STORAGE_BUCKET',
+    apiKey: 'AIzaSyBdnFQto_RTUFObDGAdIgNo79FxpgFF37Q',
+    appId: '1:760065978272:web:28ed654f5db20e50727ec5',
+    messagingSenderId: '760065978272',
+    projectId: 'stylflo',
+    authDomain: 'stylflo.firebaseapp.com',
+    databaseURL: 'https://stylflo-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'stylflo.firebasestorage.app',
+    measurementId: 'G-NKFF8H7Q4W',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'YOUR_API_KEY',
-    appId: 'YOUR_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_STORAGE_BUCKET',
+    apiKey: 'AIzaSyCkBK9CZW1pprw7CzjXsxyO2YVExXQjYtY',
+    appId: '1:760065978272:android:7733c3dd506c05b4727ec5',
+    messagingSenderId: '760065978272',
+    projectId: 'stylflo',
+    databaseURL: 'https://stylflo-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'stylflo.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'YOUR_API_KEY',
-    appId: 'YOUR_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_STORAGE_BUCKET',
-    iosClientId: 'YOUR_IOS_CLIENT_ID',
-    iosBundleId: 'YOUR_IOS_BUNDLE_ID',
+    apiKey: 'AIzaSyBvdAzVc2RAfkb_xO16Lv-7WLix7yPlDr4',
+    appId: '1:760065978272:ios:355d903ab58f7e83727ec5',
+    messagingSenderId: '760065978272',
+    projectId: 'stylflo',
+    databaseURL: 'https://stylflo-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'stylflo.firebasestorage.app',
+    iosBundleId: 'com.example.stylflo',
   );
 
-    static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'YOUR_API_KEY',
-    appId: 'YOUR_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_STORAGE_BUCKET',
-    iosClientId: 'YOUR_IOS_CLIENT_ID',
-    iosBundleId: 'YOUR_IOS_BUNDLE_ID',
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyBvdAzVc2RAfkb_xO16Lv-7WLix7yPlDr4',
+    appId: '1:760065978272:ios:355d903ab58f7e83727ec5',
+    messagingSenderId: '760065978272',
+    projectId: 'stylflo',
+    databaseURL: 'https://stylflo-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'stylflo.firebasestorage.app',
+    iosBundleId: 'com.example.stylflo',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBdnFQto_RTUFObDGAdIgNo79FxpgFF37Q',
+    appId: '1:760065978272:web:0868476e3da03d4a727ec5',
+    messagingSenderId: '760065978272',
+    projectId: 'stylflo',
+    authDomain: 'stylflo.firebaseapp.com',
+    databaseURL: 'https://stylflo-default-rtdb.asia-southeast1.firebasedatabase.app',
+    storageBucket: 'stylflo.firebasestorage.app',
+    measurementId: 'G-3FSXY914TC',
   );
 
 }

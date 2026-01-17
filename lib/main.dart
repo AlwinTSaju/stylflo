@@ -1,6 +1,5 @@
 /// STYLFLO Main Application
 /// Entry point for the Flutter app with theme and provider setup
-library;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +15,7 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  
+
   // Initialize services
   final apiService = ApiService();
   final authService = AuthService(apiService);
@@ -28,35 +27,25 @@ void main() async {
   ));
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   final AuthService authService;
   final ApiService apiService;
 
-  const MyApp({super.key, 
+  const MyApp({
+    super.key,
     required this.authService,
     required this.apiService,
   });
 
   @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  late final AuthProvider _authProvider;
-
-  @override
-  void initState() {
-    super.initState();
-    _authProvider = AuthProvider(widget.authService);
-  }
-
-  @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider<AuthService>.value(value: widget.authService),
-        Provider<ApiService>.value(value: widget.apiService),
-        ChangeNotifierProvider<AuthProvider>.value(value: _authProvider),
+        Provider<ApiService>.value(value: apiService),
+        Provider<AuthService>.value(value: authService),
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => AuthProvider(authService),
+        ),
       ],
       child: MaterialApp.router(
         title: 'STYLFLO',
@@ -64,7 +53,7 @@ class _MyAppState extends State<MyApp> {
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
-        routerConfig: AppRouter.createRouter(widget.authService),
+        routerConfig: AppRouter.createRouter(authService),
       ),
     );
   }
